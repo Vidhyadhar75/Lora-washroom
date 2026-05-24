@@ -1,0 +1,137 @@
+/* ==========================================================================
+   1. CLINICAL LIGHT MODE VARIABLE SYSTEM
+   ========================================================================== */
+:root {
+  --bg-main: #f4f8f6;       /* Crisp sterile mint/gray hint */
+  --bg-panel: rgba(255, 255, 255, 0.9);
+  --border-color: #cbd5e1;
+  --text-dark: #0f172a;     /* Solid readable dark titles */
+  --text-muted: #475569;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(at 0% 0%, #e2f1ec 0px, transparent 50%),
+                    radial-gradient(at 100% 100%, #e0f2fe 0px, transparent 50%);
+}
+
+/* ==========================================================================
+   2. AUTOMATED STRUCTURE PATHS (RESPONSIVE WRAPPERS)
+   ========================================================================== */
+.washroom-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px 12px;
+}
+
+.washroom-shell {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (min-width: 768px) {
+  .washroom-page { padding: 48px 24px; }
+}
+
+/* ==========================================================================
+   3. SYSTEM HEADERS & CONNECTIVITY STATUS METRICS
+   ========================================================================== */
+.washroom-header {
+  text-align: left;
+}
+
+.washroom-header .eyebrow {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #0d9488; /* Clinical Teal */
+  margin-bottom: 6px;
+}
+
+.washroom-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-dark);
+}
+
+.washroom-header .subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.status-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.status-beacon {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+}
+
+.status-beacon.connected { color: #16a34a; border-color: #bbf7d0; background: #f0fdf4; }
+.status-beacon.connecting { color: #d97706; border-color: #fef3c7; background: #fffbeb; }
+.status-beacon.disconnected, .status-beacon.error { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+
+.node-text {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.6);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   4. FLEXIBLE AUTO-ALIGN MATRIX GRID LINES
+   ========================================================================== */
+.sensor-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 side-by-side on mobile by default */
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .sensor-matrix {
+    grid-template-columns: repeat(3, 1fr); /* 3 column setup on tablets */
+  }
+}
+
+@media (min-width: 1024px) {
+  .sensor-matrix {
+    grid-template-columns: repeat(5, 1fr); /* Spreads out evenly across 5 columns on laptop screens */
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sensor-matrix {
+    grid-template-columns: 1fr; /* 1 vertical stack on ultra-narrow phone displays */
+    gap: 12px;
+  }
+}
